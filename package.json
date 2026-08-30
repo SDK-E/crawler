@@ -1,0 +1,86 @@
+{
+  "name": "@sdk-e/crawler",
+  "version": "0.1.0",
+  "description": "Polite web-fetch + parse toolkit for general-purpose crawling and content extraction",
+  "license": "MIT",
+  "author": "SDK-E <hicham@sdk.enterprises>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SDK-E/crawler.git"
+  },
+  "bugs": "https://github.com/SDK-E/crawler/issues",
+  "homepage": "https://github.com/SDK-E/crawler#readme",
+  "keywords": [
+    "crawler",
+    "scraper",
+    "web-crawler",
+    "content-extraction",
+    "playwright",
+    "pdf",
+    "ocr"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json",
+    "./*": "./src/*"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "branding"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/index.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "audit": "pnpm audit --audit-level=high",
+    "verify": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test:run && pnpm run build && pnpm run audit",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "cheerio": "^1.2.0",
+    "jsdom": "^25.0.1",
+    "p-queue": "^8.1.1",
+    "pdf-parse": "^1.1.4",
+    "robots-parser": "^3.0.1",
+    "tesseract.js": "^5.1.1",
+    "turndown": "^7.2.4"
+  },
+  "optionalDependencies": {
+    "playwright": "^1.62.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "@types/pdf-parse": "^1.1.5",
+    "@types/turndown": "^5.0.6",
+    "@vitest/coverage-v8": "^4.1.11",
+    "eslint": "^10.9.1",
+    "eslint-plugin-security": "^4.0.1",
+    "eslint-plugin-unicorn": "^74.0.0",
+    "nock": "^14.0.17",
+    "prettier": "^3.9.6",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.12",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.68.0",
+    "vitest": "^4.1.11"
+  },
+  "packageManager": "pnpm@11.22.0"
+}
