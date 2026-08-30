@@ -17,10 +17,6 @@
   <img src="https://img.shields.io/badge/types-TypeScript-3178c6?style=flat-square&logo=typescript" alt="TypeScript">
 </p>
 
-<p align="center">
-  <img src="branding/showcase.png" alt="Crawler Showcase" width="700">
-</p>
-
 ---
 
 ## Install
@@ -42,99 +38,12 @@ const result = await crawl({
 console.log(result.content.slice(0, 200));
 ```
 
-## Usage
+## Documentation
 
-### Batch Crawling
-
-```ts
-import { crawlMany } from "@sdk-e/crawler";
-
-for await (const result of crawlMany(["https://example.com", "https://example.org"], {
-  extractAs: "markdown",
-  concurrency: 5,
-})) {
-  console.log(`[${result.status}] ${result.url}`);
-}
-```
-
-### Recursive Crawling
-
-```ts
-import { crawlRecursive } from "@sdk-e/crawler";
-
-for await (const result of crawlRecursive("https://example.com", {
-  maxDepth: 2,
-  maxPages: 10,
-  sameOriginOnly: true,
-  extractAs: "markdown",
-})) {
-  console.log(`[depth=${result.depth}] ${result.url}`);
-}
-```
-
-### PDF / Image Extraction
-
-```ts
-import { crawl } from "@sdk-e/crawler";
-
-const result = await crawl({
-  url: "https://example.com",
-  extractPdfText: true,
-  extractImageText: true,
-  extractAs: "markdown",
-});
-```
-
-### JS Rendering
-
-```ts
-import { crawl } from "@sdk-e/crawler";
-
-const result = await crawl({
-  url: "https://example.com",
-  renderJs: true,
-  renderOptions: { timeout: 15000, waitForSelector: "h1" },
-  extractAs: "markdown",
-});
-```
-
-### Middleware Hooks
-
-```ts
-import { crawl } from "@sdk-e/crawler";
-
-const result = await crawl({
-  url: "https://example.com",
-  extractAs: "markdown",
-  hooks: {
-    onRequest: (url, init) => {
-      console.log("Requesting:", url);
-      return init;
-    },
-    onResponse: (url, response) => {
-      console.log("Response:", response.status, url);
-      return response;
-    },
-    onExtract: (url, content, contentType) => {
-      console.log("Extracted:", contentType, url);
-      return content;
-    },
-  },
-});
-```
-
-### Proxy + User-Agent Rotation
-
-```ts
-import { crawl } from "@sdk-e/crawler";
-
-const result = await crawl({
-  url: "https://example.com",
-  proxies: ["https://proxy1.example.com:8080", "https://proxy2.example.com:8080"],
-  userAgents: ["MyBot/1.0", "MyBot/2.0"],
-  extractAs: "markdown",
-});
-```
+- [Usage Guide](docs/usage.md) — Core concepts, extraction modes, recursive crawling, hooks
+- [API Reference](docs/api.md) — Full API types and options
+- [Examples](docs/examples.md) — Code examples and patterns
+- [Advanced Topics](docs/advanced/index.md) — Proxy rotation, rate limiting, retries, JS rendering, robots.txt
 
 ## Contributing
 
